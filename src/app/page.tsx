@@ -1,8 +1,18 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Shield, Database, Zap, Users, Lock, Heart, ArrowRight, Github, ExternalLink } from 'lucide-react';
-import WalletConnect from '@/components/auth/WalletConnect';
+import { useState, useEffect } from "react";
+import {
+  Shield,
+  Database,
+  Zap,
+  Users,
+  Lock,
+  Heart,
+  ArrowRight,
+  Github,
+  ExternalLink,
+} from "lucide-react";
+import WalletConnect from "@/components/auth/WalletConnect";
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -11,40 +21,46 @@ export default function Home() {
     {
       icon: <Shield className="w-6 h-6" />,
       title: "End-to-End Encryption",
-      description: "Your medical data is encrypted using military-grade AES and NaCl cryptography"
+      description:
+        "Your medical data is encrypted using military-grade AES and NaCl cryptography",
     },
     {
       icon: <Database className="w-6 h-6" />,
       title: "Decentralized Storage",
-      description: "Records stored on IPFS/Arweave with Flow blockchain for access control"
+      description:
+        "Records stored on IPFS/Arweave with Flow blockchain for access control",
     },
     {
       icon: <Zap className="w-6 h-6" />,
       title: "AI-Powered Insights",
-      description: "Privacy-preserving AI analysis with explainable health recommendations"
+      description:
+        "Privacy-preserving AI analysis with explainable health recommendations",
     },
     {
       icon: <Users className="w-6 h-6" />,
       title: "Selective Sharing",
-      description: "Grant granular access to doctors while keeping full control of your data"
+      description:
+        "Grant granular access to doctors while keeping full control of your data",
     },
     {
       icon: <Lock className="w-6 h-6" />,
       title: "Zero-Knowledge Proofs",
-      description: "Prove health facts without revealing sensitive personal information"
+      description:
+        "Prove health facts without revealing sensitive personal information",
     },
     {
       icon: <Heart className="w-6 h-6" />,
       title: "Emergency Access",
-      description: "Pre-authorized emergency contacts can access critical health info when needed"
-    }
+      description:
+        "Pre-authorized emergency contacts can access critical health info when needed",
+    },
   ];
 
   const stats = [
     { number: "100%", label: "Data Ownership" },
     { number: "256-bit", label: "AES Encryption" },
     { number: "0", label: "Data Breaches" },
-    { number: "∞", label: "Privacy Level" }
+    { number: "∞", label: "Privacy Level" },
   ];
 
   return (
@@ -62,8 +78,8 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <a 
-              href="https://github.com/AmrendraTheCoder" 
+            <a
+              href="https://github.com/AmrendraTheCoder"
               className="text-gray-600 hover:text-gray-900 transition-colors"
               target="_blank"
               rel="noopener noreferrer"
@@ -81,19 +97,23 @@ export default function Home() {
       <section className="container mx-auto px-6 py-16 text-center">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-            Own Your 
-            <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent"> Medical Records</span>
+            Own Your
+            <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
+              {" "}
+              Medical Records
+            </span>
           </h1>
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Secure, private, and decentralized healthcare data management powered by 
-            Flow blockchain. Take control of your health data with military-grade encryption.
+            Secure, private, and decentralized healthcare data management
+            powered by Flow blockchain. Take control of your health data with
+            military-grade encryption.
           </p>
-          
+
           {/* Wallet Connection */}
           <div className="max-w-md mx-auto mb-8">
-            <WalletConnect 
-              onConnect={setUser} 
-              onDisconnect={() => setUser(null)} 
+            <WalletConnect
+              onConnect={setUser}
+              onDisconnect={() => setUser(null)}
             />
           </div>
 
@@ -113,7 +133,9 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-2xl mx-auto">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-1">{stat.number}</div>
+                <div className="text-3xl font-bold text-blue-600 mb-1">
+                  {stat.number}
+                </div>
                 <div className="text-sm text-gray-600">{stat.label}</div>
               </div>
             ))}
@@ -129,17 +151,23 @@ export default function Home() {
               Built for Privacy & Security
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Every feature designed with patient privacy and data ownership as the foundation
+              Every feature designed with patient privacy and data ownership as
+              the foundation
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="p-6 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-200">
+              <div
+                key={index}
+                className="p-6 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-200"
+              >
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  {feature.title}
+                </h3>
                 <p className="text-gray-600">{feature.description}</p>
               </div>
             ))}
@@ -164,13 +192,17 @@ export default function Home() {
               { name: "Next.js", color: "text-black" },
               { name: "TypeScript", color: "text-blue-600" },
               { name: "IPFS", color: "text-orange-600" },
-              { name: "Arweave", color: "text-gray-800" }
+              { name: "Arweave", color: "text-gray-800" },
             ].map((tech, index) => (
               <div key={index} className="flex flex-col items-center">
-                <div className={`w-16 h-16 rounded-lg bg-gray-200 flex items-center justify-center mb-3 ${tech.color}`}>
+                <div
+                  className={`w-16 h-16 rounded-lg bg-gray-200 flex items-center justify-center mb-3 ${tech.color}`}
+                >
                   <div className="w-8 h-8 bg-current rounded opacity-80"></div>
                 </div>
-                <span className="text-sm font-medium text-gray-700">{tech.name}</span>
+                <span className="text-sm font-medium text-gray-700">
+                  {tech.name}
+                </span>
               </div>
             ))}
           </div>
@@ -182,9 +214,10 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center text-white">
           <h2 className="text-3xl font-bold mb-4">Built for ETHGlobal Delhi</h2>
           <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
-            Competing in Flow and Privacy tracks with a real-world healthcare solution
+            Competing in Flow and Privacy tracks with a real-world healthcare
+            solution
           </p>
-          
+
           <div className="flex flex-wrap justify-center gap-4">
             <span className="px-4 py-2 bg-white bg-opacity-20 rounded-full text-sm font-medium">
               🏆 Best Killer App on Flow
@@ -209,11 +242,11 @@ export default function Home() {
               </div>
               <span className="text-lg font-bold text-gray-900">MedVault</span>
             </div>
-            
+
             <div className="flex items-center space-x-6 text-sm text-gray-600">
               <span>Built by Amrendra Singh</span>
-              <a 
-                href="https://github.com/AmrendraTheCoder" 
+              <a
+                href="https://github.com/AmrendraTheCoder"
                 className="hover:text-blue-600 transition-colors flex items-center space-x-1"
                 target="_blank"
                 rel="noopener noreferrer"
